@@ -1,0 +1,43 @@
+My extension is a small “Chaos Studio” for live drawing style. The original
+Animator evaluates a user's Gleam program and renders its Paths in one fixed
+application color. Chaos Studio keeps that language and geometry unchanged,
+but gives the viewer more control over the final visual composition. It adds a
+native Color picker, an Ink slider for line thickness, and a “✦ scramble”
+button that cycles through a deliberately clashing palette of pink, green,
+cyan, orange, violet, yellow, and red.
+
+How it works for a user: choose any example or saved drawing, then adjust the
+Color and Ink controls while the animation is running. The drawing immediately
+updates. Pressing Scramble changes both the line color and the background
+pattern. The patterns include diagonal stripes, radial rings, conic wedges,
+irregular bands, and a dot field. The result is intentionally
+unpredictable-looking: the same drawing can appear like a neon diagram, an
+arcade screen, or strange generative poster art. The sequence is deterministic
+and repeatable, but the palette and patterns are intentionally mismatched so
+the visual result feels as if a chaotic person selected it. The controls also
+use uneven borders, rotations, shadows, and bright accent colors to make the
+interface feel like a handmade experimental instrument rather than a standard
+form.
+
+Implementation details: the style controls are applied after evaluation. A
+user's program still returns the required List(Path), and the original Point,
+Line, and Path types remain unchanged. In src/app.gleam, browser input becomes
+a Lustre message and updates the model. The app then re-renders the evaluated
+paths. In src/render.gleam, the style_path helper converts each Path to a
+RenderPath and applies the selected color and Ink thickness multiplier before
+passing it to the existing JavaScript canvas renderer. The background patterns
+and intentionally irregular control panel are defined in animator.css.
+
+Changing a style resets the animation clock, so the new appearance is visible
+from the beginning instead of producing a mixture of old and new styles.
+Source errors still show an error message and clear the canvas, so the
+extension does not hide interpreter failures. The original editor, examples,
+drawing library, animation controls, localStorage behavior, and language
+semantics continue to work normally.
+
+This extension is useful when a drawing has many overlapping paths: Ink can
+make dense lines easier to read or make them deliberately bold, while Color
+and the background patterns give the same algorithm several visual moods. It
+also demonstrates a complete application feature from input to output: the
+browser event becomes a message, the message updates the model, the model
+re-renders evaluated geometry, and the canvas displays the styled result.

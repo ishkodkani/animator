@@ -1,0 +1,245 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* Each scramble state gets a different mismatched background pattern while
+   the drawing itself keeps the same canvas coordinates. */
+.chaos-0 { background: #0a0a14; }
+.chaos-1 { background: repeating-linear-gradient(17deg, #120b1d 0 9px, #20102b 10px 11px); }
+.chaos-2 { background: repeating-radial-gradient(circle at 20% 30%, #10152a 0 8px, #17102b 9px 12px); }
+.chaos-3 { background: repeating-conic-gradient(from 12deg at 70% 40%, #11152b 0 8deg, #24122e 9deg 12deg); }
+.chaos-4 { background: repeating-linear-gradient(133deg, #172015 0 5px, #24142b 6px 13px); }
+.chaos-5 { background: radial-gradient(circle at 80% 20%, #40203d 0 2%, transparent 3%), #0b1725; background-size: 31px 27px; }
+.chaos-6 { background: repeating-linear-gradient(89deg, #27190f 0 3px, #101d2e 4px 17px); }
+
+/* The controls float over the canvas so they do not change the drawing's
+   square layout. */
+.controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 2px solid #ff4fd8;
+  border-radius: 17px 4px 13px 7px;
+  background: rgba(23, 8, 38, 0.94);
+  color: #d4c5a0;
+  transform: rotate(-1deg);
+  box-shadow: 6px 5px 0 #7cff00, -3px -3px 0 #00e5ff;
+}
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+.controls select, .controls input { accent-color: #8be9fd; }
+.controls label:nth-child(2) { transform: rotate(2deg); }
+.controls label:nth-child(3) { transform: rotate(-3deg); }
+.controls label:nth-child(4) { transform: rotate(1deg); }
+.chaos-button {
+  border: 2px solid #fff44f;
+  border-radius: 3px 14px 5px 11px;
+  padding: 4px 8px;
+  color: #17112b;
+  background: #ff7a00;
+  font-weight: 800;
+  cursor: pointer;
+  transform: rotate(3deg);
+}
+.chaos-button:hover { background: #7cff00; }
+.controls input[type="color"] {
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #4a4a8a;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* The interpreter's List(Path) (or its error), shown as text before the
+   animation pane is built. */
+.output {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  max-height: 30%;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #ff4fd8;
+  border-radius: 8px;
+  background: rgba(13, 13, 26, 0.94);
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.output:empty { display: none; }
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
