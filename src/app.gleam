@@ -395,6 +395,7 @@ fn view_controls(model: Model) -> Element(Msg) {
         attr.value(float.to_string(model.speed)),
         attr.attribute("data-test-id", "speed-slider"),
         event.on_input(SetSpeed),
+        event.on_change(SetSpeed),
       ]),
     ]),
     html.label([], [
