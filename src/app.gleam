@@ -181,7 +181,7 @@ pub fn update(model: Model, msg: Msg) -> #(Model, Effect(Msg)) {
     }
 
     SetSpeed(text) ->
-      case float.parse(text) {
+      case parse_speed(text) {
         Ok(value) -> {
           render.set_speed(value)
           #(Model(..model, speed: value), effect.none())
@@ -308,6 +308,17 @@ pub fn update(model: Model, msg: Msg) -> #(Model, Effect(Msg)) {
         effect.none(),
       )
     }
+  }
+}
+
+fn parse_speed(text: String) -> Result(Float, Nil) {
+  case float.parse(text) {
+    Ok(value) -> Ok(value)
+    Error(Nil) ->
+      case int.parse(text) {
+        Ok(value) -> Ok(int.to_float(value))
+        Error(Nil) -> Error(Nil)
+      }
   }
 }
 
